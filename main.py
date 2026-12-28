@@ -14,14 +14,18 @@ BANNER = r"""
     |  _/ (_) || | | _|| .` | | | | __ | | |  
     |_|  \___/ |_| |___|_|\_| |_| |_||_| |_|  
               ETAPE 1 - RECONNAISSANCE (PASSIVE & ACTIVE)
+                              v1.1.0
 ===================================================================
 """
 
+VERSION = "1.1.0"
+
 def main():
-    print(BANNER)
     parser = argparse.ArgumentParser(
         description="Etape 1 Reconnaissance: Framework Red Team Pentest assisté par IA (Passive & Active)"
     )
+    parser.add_argument("--version", action="version",
+                        version=f"Etape-1-reconnaissance v{VERSION}")
     parser.add_argument("--target", type=str, default="example.com", help="Domaine ou URL de la cible à analyser (ex: example.com)")
     parser.add_argument("--mode", choices=["passive", "active", "full"], default="full", help="Mode de reconnaissance (passive, active, ou full)")
     parser.add_argument("--model", type=str, default=DEFAULT_MODEL, help=f"Modèle Ollama à utiliser (défaut: {DEFAULT_MODEL})")
@@ -29,6 +33,7 @@ def main():
 
     args = parser.parse_args()
 
+    print(BANNER)
     target = args.target
     print(f"[*] Cible sélectionnée : {target}")
     print(f"[*] Mode d'analyse      : {args.mode.upper()}")

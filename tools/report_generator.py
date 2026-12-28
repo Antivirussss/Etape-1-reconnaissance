@@ -61,6 +61,11 @@ class ReportGenerator:
             else:
                 f.write("- Tous les en-têtes majeurs de sécurité sont présents.\n")
 
+            posture = passive_data.get("email_dns_posture")
+            if posture:
+                from recon.email_dns_hardening import render_markdown_section
+                f.write("\n" + render_markdown_section(posture))
+
             f.write("\n## 4. Google Dorks & Filtres Shodan Suggérés\n")
             dorks = passive_data.get("osint_dorks", {})
             f.write("### Google Dorks\n")

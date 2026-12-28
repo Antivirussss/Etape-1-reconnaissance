@@ -1,5 +1,6 @@
 # 🎯 Etape 1 - Reconnaissance (Framework Pentest Red Team & IA)
 
+[![Version](https://img.shields.io/badge/version-v1.1.0-green.svg)](CHANGELOG.md)
 [![Python Version](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
 [![Ollama](https://img.shields.io/badge/LLM-Ollama%20Local-orange.svg)](https://ollama.ai/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -16,6 +17,7 @@
 - 📜 **Transparence des Certificats (crt.sh)** : Découverte automatique des sous-domaines passifs.
 - 🔒 **Security Headers Audit** : Inspection des en-têtes HTTP (CSP, HSTS, X-Frame-Options, CORS, Server).
 - 🔍 **Dorks & OSINT Generator** : Génération de requêtes Google Dorks et filtres Shodan/Censys personnalisés.
+- 📧 **Posture e-mail & DNS (v1.1.0)** : Contrôles passifs SPF, DKIM (sélecteurs courants), DMARC, CAA et DNSSEC, score de risque expliqué point par point, correspondance MITRE ATT&CK et lecture « ce que l'attaquant voit / ce que le défenseur corrige » dans le rapport passif. Voir [CHANGELOG.md](CHANGELOG.md) et l'[exemple de rapport fictif](examples/rapport-passif-exemple-fictif.md).
 
 ### 🔴 Partie 2 : Reconnaissance Active (Scans & Sondes)
 - ⚡ **Port Scanner TCP Multi-thread** : Détection des ports ouverts et capture de bannières de services.
