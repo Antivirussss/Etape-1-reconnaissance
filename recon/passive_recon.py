@@ -120,11 +120,21 @@ class PassiveRecon:
 
     def run_all(self) -> Dict[str, Any]:
         """Exécute l'intégralité du module de reconnaissance passive."""
+        from recon.email_dns_hardening import analyze_passive_posture
+
+        subdomains = self.fetch_crtsh_subdomains()
+        headers = self.audit_security_headers()
+        posture = analyze_passive_posture(
+            self.domain,
+            headers_missing=headers.get("headers_missing", []),
+            subdomains_count=len(subdomains),
+        )
         return {
             "domain": self.domain,
             "target_url": self.target_url,
             "dns_records": self.get_dns_records(),
-            "subdomains_crtsh": self.fetch_crtsh_subdomains(),
-            "security_headers": self.audit_security_headers(),
+            "subdomains_crtsh": subdomains,
+            "security_headers": headers,
+            "email_dns_posture": posture,
             "osint_dorks": self.generate_osint_dorks()
         }
